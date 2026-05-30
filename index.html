@@ -116,8 +116,32 @@ body {
   transition: all 0.3s;
   position: relative;
   overflow: hidden;
+  margin-top: 1.5rem;
 }
 .btn-open:hover { background: rgba(201,168,76,0.12); border-color: #c9a84c; }
+
+.music-toggle {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(201,168,76,0.2);
+  border: 0.5px solid rgba(201,168,76,0.6);
+  color: #e8c97a;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  z-index: 1000;
+}
+.music-toggle:hover {
+  background: rgba(201,168,76,0.4);
+  transform: scale(1.1);
+}
 
 /* CONTENT */
 .inv-content { display: none; }
@@ -282,10 +306,25 @@ body {
   .timer-num { font-size: 1.8rem; }
   .datetime-grid { max-width: 300px; }
   .dt-number { font-size: 2.2rem; }
+  .music-toggle {
+    top: 15px;
+    right: 15px;
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
 }
 </style>
 </head>
 <body>
+
+<!-- AUDIO PLAYER -->
+<audio id="bgMusic" preload="auto">
+  <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC TOGGLE BUTTON -->
+<button class="music-toggle" id="musicBtn" title="Включить/выключить музыку">🔇</button>
 
 <!-- COVER -->
 <div class="inv-cover" id="cover">
@@ -403,6 +442,37 @@ body {
 </div>
 
 <script>
+const audio = document.getElementById('bgMusic');
+const musicBtn = document.getElementById('musicBtn');
+let isPlaying = false;
+
+// Попытка автоматического воспроизведения при взаимодействии пользователя
+document.addEventListener('click', function initAudio() {
+  if (!isPlaying) {
+    audio.play().catch(() => {
+      console.log('Автовоспроизведение заблокировано браузером');
+    });
+    isPlaying = true;
+    updateMusicButton();
+  }
+  document.removeEventListener('click', initAudio);
+});
+
+musicBtn.addEventListener('click', function() {
+  if (isPlaying) {
+    audio.pause();
+    isPlaying = false;
+  } else {
+    audio.play();
+    isPlaying = true;
+  }
+  updateMusicButton();
+});
+
+function updateMusicButton() {
+  musicBtn.textContent = isPlaying ? '🔊' : '🔇';
+}
+
 function generateStars() {
   const container = document.getElementById('stars');
   for (let i = 0; i < 90; i++) {
