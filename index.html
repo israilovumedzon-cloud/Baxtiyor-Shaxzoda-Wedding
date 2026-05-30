@@ -1,527 +1,235 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Бахтиер & Шахзода — 20 июня 2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
-<style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --navy: #111157;
-  --navy-light: #1a1a80;
-  --navy-deep: #0a0a3a;
-  --gold: #c9a84c;
-  --gold-light: #e8c97a;
-  --white: #ffffff;
-}
-html, body {
-  width: 100%;
-  min-height: 100vh;
-  background: #111157;
-  overflow-x: hidden;
-}
-body {
-  font-family: 'Montserrat', sans-serif;
-  color: #ffffff;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Бахтиер &amp; Шахзода — 20 июня 2026</title>
+    
+    <style>
+        body {
+        background-color: #3D2B1F;
+        }
+    </style>
 
-/* COVER */
-.inv-cover {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  position: relative;
-  padding: 3rem 2rem;
-  background: linear-gradient(160deg, #111157 0%, #0a0a3a 100%);
-}
-.stars { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-.star {
-  position: absolute;
-  background: #ffffff;
-  border-radius: 50%;
-  animation: twinkle var(--d, 3s) ease-in-out infinite;
-}
-@keyframes twinkle {
-  0%, 100% { opacity: 0.2; transform: scale(1); }
-  50% { opacity: 0.9; transform: scale(1.5); }
-}
-.ornament {
-  font-family: 'Cormorant Garamond', serif;
-  color: #c9a84c;
-  font-size: 1rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  margin-bottom: 1.5rem;
-  opacity: 0.85;
-  position: relative;
-}
-.cover-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(3rem, 10vw, 5.5rem);
-  font-weight: 300;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
-  color: #ffffff;
-  position: relative;
-}
-.cover-title em {
-  font-style: italic;
-  color: #e8c97a;
-}
-.cover-amp {
-  display: block;
-  font-size: clamp(1.4rem, 5vw, 2.5rem);
-  color: #c9a84c;
-  letter-spacing: 0.2em;
-  margin: 0.4rem 0;
-  font-style: normal;
-}
-.cover-date {
-  font-size: 0.75rem;
-  letter-spacing: 0.35em;
-  color: rgba(255,255,255,0.55);
-  text-transform: uppercase;
-  margin-top: 2rem;
-  margin-bottom: 2.5rem;
-  position: relative;
-}
-.divider {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 1.5rem auto;
-  width: 200px;
-}
-.divider-line { flex: 1; height: 0.5px; background: #c9a84c; opacity: 0.5; }
-.divider-diamond {
-  width: 6px; height: 6px;
-  background: #c9a84c;
-  transform: rotate(45deg);
-  flex-shrink: 0;
-}
-.btn-open {
-  background: transparent;
-  border: 0.5px solid rgba(201,168,76,0.7);
-  color: #e8c97a;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  padding: 14px 36px;
-  cursor: pointer;
-  transition: all 0.3s;
-  position: relative;
-  overflow: hidden;
-  margin-top: 1.5rem;
-}
-.btn-open:hover { background: rgba(201,168,76,0.12); border-color: #c9a84c; }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
 
-.music-toggle {
-  position: fixed;
-  top: 20px;
-  right: 20px;
-  background: rgba(201,168,76,0.2);
-  border: 0.5px solid rgba(201,168,76,0.6);
-  color: #e8c97a;
-  width: 45px;
-  height: 45px;
-  border-radius: 50%;
-  cursor: pointer;
-  font-size: 1.2rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: all 0.3s;
-  z-index: 1000;
-}
-.music-toggle:hover {
-  background: rgba(201,168,76,0.4);
-  transform: scale(1.1);
-}
-
-/* CONTENT */
-.inv-content { display: none; }
-.inv-content.visible { display: block; }
-
-.section {
-  padding: 5rem 2rem;
-  text-align: center;
-  position: relative;
-}
-.section-inner { max-width: 560px; margin: 0 auto; }
-.greeting { background: #111157; }
-.section-label {
-  font-size: 0.6rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: #c9a84c;
-  opacity: 0.85;
-  display: block;
-  margin-bottom: 1rem;
-}
-.section-heading {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 5vw, 3rem);
-  font-weight: 300;
-  color: #ffffff;
-  line-height: 1.3;
-}
-.section-text {
-  font-size: 0.78rem;
-  line-height: 2.1;
-  color: rgba(255,255,255,0.6);
-  letter-spacing: 0.05em;
-  margin-top: 1.5rem;
-}
-
-/* DATE TIME */
-.datetime-section { background: #0a0a3a; padding: 4.5rem 2rem; }
-.datetime-grid {
-  display: grid;
-  grid-template-columns: 1fr 0.5px 1fr;
-  gap: 0;
-  margin: 2rem auto 0;
-  max-width: 380px;
-  align-items: center;
-}
-.dt-item { padding: 1rem 1.5rem; }
-.dt-vline { background: rgba(201,168,76,0.3); height: 60px; }
-.dt-number {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 3rem;
-  font-weight: 300;
-  color: #e8c97a;
-  line-height: 1;
-}
-.dt-label {
-  font-size: 0.58rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  margin-top: 6px;
-}
-
-/* TIMER */
-.timer-section { padding: 4rem 2rem; background: #111157; }
-.timer-title {
-  font-size: 0.6rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.35);
-  margin-bottom: 2rem;
-  display: block;
-  text-align: center;
-}
-.timer-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
-  max-width: 440px;
-  margin: 0 auto;
-}
-.timer-cell {
-  background: rgba(255,255,255,0.05);
-  border: 0.5px solid rgba(201,168,76,0.2);
-  padding: 1.2rem 0.5rem;
-  text-align: center;
-}
-.timer-num {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 2.4rem;
-  font-weight: 300;
-  color: #ffffff;
-  line-height: 1;
-}
-.timer-unit {
-  font-size: 0.5rem;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-  color: #c9a84c;
-  opacity: 0.7;
-  margin-top: 6px;
-}
-
-/* VENUE */
-.venue-section { background: #0a0a3a; padding: 5rem 2rem; }
-.venue-name {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(2rem, 5vw, 2.8rem);
-  font-weight: 400;
-  font-style: italic;
-  color: #ffffff;
-  margin-top: 0.5rem;
-}
-.venue-addr {
-  font-size: 0.72rem;
-  letter-spacing: 0.15em;
-  color: rgba(255,255,255,0.45);
-  margin-top: 0.8rem;
-  line-height: 2;
-}
-.btn-map {
-  display: inline-block;
-  margin-top: 2rem;
-  padding: 13px 34px;
-  border: 0.5px solid rgba(201,168,76,0.6);
-  color: #e8c97a;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.6rem;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  text-decoration: none;
-  transition: all 0.3s;
-  cursor: pointer;
-}
-.btn-map:hover { background: rgba(201,168,76,0.1); }
-
-/* CLOSING */
-.closing-section {
-  padding: 5rem 2rem 6rem;
-  background: #111157;
-  text-align: center;
-}
-.closing-names {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: clamp(1.6rem, 5vw, 2.4rem);
-  font-weight: 300;
-  color: #ffffff;
-  letter-spacing: 0.08em;
-}
-.closing-names .gold { color: #e8c97a; }
-.closing-date {
-  font-size: 0.65rem;
-  letter-spacing: 0.4em;
-  color: rgba(255,255,255,0.3);
-  margin-top: 1.2rem;
-  text-transform: uppercase;
-}
-
-/* RESPONSIVE */
-@media (max-width: 480px) {
-  .timer-grid { gap: 8px; }
-  .timer-num { font-size: 1.8rem; }
-  .datetime-grid { max-width: 300px; }
-  .dt-number { font-size: 2.2rem; }
-  .music-toggle {
-    top: 15px;
-    right: 15px;
-    width: 40px;
-    height: 40px;
-    font-size: 1rem;
-  }
-}
-</style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<!-- AUDIO PLAYER -->
-<audio id="bgMusic" preload="auto" crossorigin="anonymous">
-  <source src="https://limewire.com/d/UHNFS#DJaqhiIo4I" type="audio/mpeg">
-</audio>
+    <!-- ♪ ФОНОВАЯ МУЗЫКА — скрытый YouTube iframe -->
+    <iframe id="ytPlayer"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        style="position:absolute;width:1px;height:1px;opacity:0;pointer-events:none;top:-9999px"
+        aria-hidden="true">
+    </iframe>
 
-<!-- MUSIC TOGGLE BUTTON -->
-<button class="music-toggle" id="musicBtn" title="Включить/выключить музыку">🔇</button>
-
-<!-- COVER -->
-<div class="inv-cover" id="cover">
-  <div class="stars" id="stars"></div>
-  <div class="ornament">— приглашение —</div>
-  <h1 class="cover-title">
-    <em>Бахтиер</em>
-    <span class="cover-amp">&amp;</span>
-    <em>Шахзода</em>
-  </h1>
-  <div class="divider">
-    <div class="divider-line"></div>
-    <div class="divider-diamond"></div>
-    <div class="divider-line"></div>
-  </div>
-  <div class="cover-date">20 · июня · 2026</div>
-  <button class="btn-open" onclick="openInvitation()">Открыть приглашение</button>
-</div>
-
-<!-- CONTENT -->
-<div class="inv-content" id="content">
-
-  <!-- GREETING -->
-  <div class="section greeting">
-    <div class="section-inner">
-      <span class="section-label">дорогие гости</span>
-      <div class="divider" style="margin: 0.5rem auto 1.5rem;">
-        <div class="divider-line"></div>
-        <div class="divider-diamond"></div>
-        <div class="divider-line"></div>
-      </div>
-      <h2 class="section-heading">С радостью приглашаем вас разделить с нами этот особенный день</h2>
-      <p class="section-text">
-        Ваше присутствие — лучший подарок для нас.<br>
-        Будем искренне рады видеть вас среди самых близких<br>
-        и дорогих нам людей.
-      </p>
-    </div>
-  </div>
-
-  <!-- DATE & TIME -->
-  <div class="datetime-section">
-    <div class="section-inner">
-      <span class="section-label">дата и время</span>
-      <div class="datetime-grid">
-        <div class="dt-item">
-          <div class="dt-number">20</div>
-          <div class="dt-label">июня · 2026</div>
+    <!-- ЭКРАН-ЗАСТАВКА -->
+    <div id="intro" class="intro">
+        <div class="intro-content">
+            <p class="intro-label">приглашение</p>
+            <div class="intro-names">
+                Бахтиер
+                <span class="intro-amp">и</span>
+                Шахзода
+            </div>
+            <p class="intro-date">20 июня 2026</p>
+            <button class="intro-btn" id="introBtn">
+                <span>Открыть приглашение</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+                    <path d="M5 12h14M12 5l7 7-7 7"/>
+                </svg>
+            </button>
         </div>
-        <div class="dt-vline"></div>
-        <div class="dt-item">
-          <div class="dt-number">19:00</div>
-          <div class="dt-label">начало торжества</div>
+    </div>
+
+    <!-- Кнопка музыки -->
+    <button class="music-btn off" id="musicBtn" aria-label="Музыка" title="Музыка">
+        <svg id="iconPlay" viewBox="0 0 24 24">
+            <path d="M9 18V5l12-2v13"/>
+            <circle cx="6" cy="18" r="3"/>
+            <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <svg id="iconPause" viewBox="0 0 24 24" style="display:none">
+            <line x1="10" y1="15" x2="10" y2="9"/>
+            <line x1="14" y1="15" x2="14" y2="9"/>
+            <circle cx="12" cy="12" r="9"/>
+        </svg>
+    </button>
+
+    <!-- Навигация точками -->
+    <nav class="nav-dots" aria-label="Навигация по экранам">
+        <button class="nav-dot on"  data-to="0" aria-label="Обложка"></button>
+        <button class="nav-dot"     data-to="1" aria-label="Обращение"></button>
+        <button class="nav-dot"     data-to="2" aria-label="Дата"></button>
+        <button class="nav-dot"     data-to="3" aria-label="Место"></button>
+        <button class="nav-dot"     data-to="4" aria-label="Финал"></button>
+    </nav>
+
+    <div class="swiper"><div class="swiper-wrapper">
+
+    <!-- ══════════════════════════════════
+         ЭКРАН 1 — ОБЛОЖКА
+    ══════════════════════════════════ -->
+    <section class="swiper-slide screen s1" id="s0">
+        <div class="screen-bg"></div>
+        <div class="screen-overlay"></div>
+
+        <div class="screen-content">
+            <p class="cover-label" data-anim="up" data-delay="1">приглашение</p>
+
+            <h1 class="cover-names" data-anim="up" data-delay="2">
+                Бахтиер
+                <span class="cover-amp">и</span>
+                Шахзода
+            </h1>
+
+            <div class="divider divider--light" data-anim="fade" data-delay="3">
+                <div class="gem"></div>
+            </div>
+
+            <p class="cover-date" data-anim="up" data-delay="4">20 июня &nbsp;·&nbsp; 2026</p>
         </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- TIMER -->
-  <div class="timer-section">
-    <span class="timer-title">осталось до свадьбы</span>
-    <div class="timer-grid">
-      <div class="timer-cell">
-        <div class="timer-num" id="t-days">--</div>
-        <div class="timer-unit">дней</div>
-      </div>
-      <div class="timer-cell">
-        <div class="timer-num" id="t-hours">--</div>
-        <div class="timer-unit">часов</div>
-      </div>
-      <div class="timer-cell">
-        <div class="timer-num" id="t-mins">--</div>
-        <div class="timer-unit">минут</div>
-      </div>
-      <div class="timer-cell">
-        <div class="timer-num" id="t-secs">--</div>
-        <div class="timer-unit">секунд</div>
-      </div>
-    </div>
-  </div>
+        <div class="scroll-cue" aria-hidden="true">
+            <span>листать</span>
+            <div class="scroll-cue-arrow"></div>
+        </div>
+    </section>
 
-  <!-- VENUE -->
-  <div class="venue-section">
-    <div class="section-inner">
-      <span class="section-label">место проведения</span>
-      <div class="venue-name">Багишамал</div>
-      <div class="venue-addr">ул. Курчатова</div>
-      <div class="divider" style="margin: 2.5rem auto;">
-        <div class="divider-line"></div>
-        <div class="divider-diamond"></div>
-        <div class="divider-line"></div>
-      </div>
-      <p class="section-text" style="margin-top:0">
-        С нетерпением ждём встречи с вами и надеемся,<br>
-        что этот вечер станет незабываемым для всех нас.
-      </p>
-    </div>
-  </div>
 
-  <!-- CLOSING -->
-  <div class="closing-section">
-    <div class="section-inner">
-      <div class="divider" style="margin: 0 auto 2.5rem;">
-        <div class="divider-line"></div>
-        <div class="divider-diamond"></div>
-        <div class="divider-line"></div>
-      </div>
-      <div class="closing-names">
-        <span class="gold">Бахтиер</span> &amp; <span class="gold">Шахзода</span>
-      </div>
-      <div class="closing-date">20 · 06 · 2026</div>
-    </div>
-  </div>
+    <!-- ══════════════════════════════════
+         ЭКРАН 2 — ОБРАЩЕНИЕ + СОБЫТИЕ
+    ══════════════════════════════════ -->
+    <section class="swiper-slide screen s2" id="s1">
+        <div class="screen-bg"></div>
 
-</div>
+        <div class="screen-content">
+            <p class="greet-pre" data-anim="down" data-delay="1">Дорогие</p>
 
-<script>
-const audio = document.getElementById('bgMusic');
-const musicBtn = document.getElementById('musicBtn');
-let isPlaying = false;
+            <h2 class="greet-name" id="guestName" data-anim="up" data-delay="2">гости</h2>
 
-// Попытка автоматического воспроизведения при взаимодействии пользователя
-document.addEventListener('click', function initAudio() {
-  if (!isPlaying) {
-    audio.play().catch(() => {
-      console.log('Автовоспроизведение заблокировано браузером');
-    });
-    isPlaying = true;
-    updateMusicButton();
-  }
-  document.removeEventListener('click', initAudio);
-});
+            <div class="divider" data-anim="fade" data-delay="3">
+                <div class="gem"></div>
+            </div>
 
-musicBtn.addEventListener('click', function() {
-  if (isPlaying) {
-    audio.pause();
-    isPlaying = false;
-  } else {
-    audio.play();
-    isPlaying = true;
-  }
-  updateMusicButton();
-});
+            <p class="greet-body" data-anim="up" data-delay="4">
+                Приглашаем Вас разделить с нами<br>
+                этот особенный и незабываемый день.<br>
+                Ваше присутствие — лучший подарок.
+            </p>
+        </div>
+    </section>
 
-function updateMusicButton() {
-  musicBtn.textContent = isPlaying ? '🔊' : '🔇';
-}
 
-function generateStars() {
-  const container = document.getElementById('stars');
-  for (let i = 0; i < 90; i++) {
-    const s = document.createElement('div');
-    s.className = 'star';
-    const size = Math.random() * 2.5 + 0.8;
-    s.style.cssText = [
-      'width:' + size + 'px',
-      'height:' + size + 'px',
-      'left:' + (Math.random() * 100) + '%',
-      'top:' + (Math.random() * 100) + '%',
-      '--d:' + (2 + Math.random() * 4) + 's',
-      'animation-delay:' + (Math.random() * 5) + 's'
-    ].join(';');
-    container.appendChild(s);
-  }
-}
-generateStars();
+    <!-- ══════════════════════════════════
+         ЭКРАН 3 — ДАТА И ВРЕМЯ
+    ══════════════════════════════════ -->
+    <section class="swiper-slide screen s3" id="s2">
+        <div class="screen-overlay"></div>
 
-function openInvitation() {
-  document.getElementById('cover').style.display = 'none';
-  const c = document.getElementById('content');
-  c.classList.add('visible');
-  startTimer();
-  window.scrollTo(0, 0);
-}
+        <div class="screen-content">
+            <div class="dt-wrap">
+                <div class="dt-day"    data-anim="scale" data-delay="1">20</div>
+                <div class="dt-month"  data-anim="up"    data-delay="2">июня &nbsp;·&nbsp; 2026</div>
 
-function startTimer() {
-  const target = new Date('2026-06-20T19:00:00');
-  function tick() {
-    const diff = target - new Date();
-    if (diff <= 0) {
-      ['t-days','t-hours','t-mins','t-secs'].forEach(function(id) {
-        document.getElementById(id).textContent = '00';
-      });
-      return;
-    }
-    const d = Math.floor(diff / 86400000);
-    const h = Math.floor((diff % 86400000) / 3600000);
-    const m = Math.floor((diff % 3600000) / 60000);
-    const s = Math.floor((diff % 60000) / 1000);
-    document.getElementById('t-days').textContent  = String(d).padStart(2,'0');
-    document.getElementById('t-hours').textContent = String(h).padStart(2,'0');
-    document.getElementById('t-mins').textContent  = String(m).padStart(2,'0');
-    document.getElementById('t-secs').textContent  = String(s).padStart(2,'0');
-    setTimeout(tick, 1000);
-  }
-  tick();
-}
-</script>
+                <div class="divider divider--light"   data-anim="fade"  data-delay="3" style="width:90px; margin-top:1rem;">
+                    <div class="gem"></div>
+                </div>
+
+                <div class="dt-time"     data-anim="up" data-delay="4">19:00</div>
+                <div class="dt-time-lbl" data-anim="up" data-delay="5">Сбор гостей</div>
+
+                <!-- Таймер обратного отсчёта -->
+                <div class="countdown" data-anim="up" data-delay="5">
+                    <div class="cd-item">
+                        <span class="cd-num" id="cd-days">--</span>
+                        <span class="cd-label">дней</span>
+                    </div>
+                    <span class="cd-sep">·</span>
+                    <div class="cd-item">
+                        <span class="cd-num" id="cd-hours">--</span>
+                        <span class="cd-label">часов</span>
+                    </div>
+                    <span class="cd-sep">·</span>
+                    <div class="cd-item">
+                        <span class="cd-num" id="cd-minutes">--</span>
+                        <span class="cd-label">минут</span>
+                    </div>
+                    <span class="cd-sep">·</span>
+                    <div class="cd-item">
+                        <span class="cd-num" id="cd-seconds">--</span>
+                        <span class="cd-label">секунд</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════
+         ЭКРАН 4 — МЕСТО
+    ══════════════════════════════════ -->
+    <section class="swiper-slide screen s4" id="s3">
+        <div class="screen-bg"></div>
+
+        <div class="screen-content">
+            <p class="venue-label" data-anim="down" data-delay="1">место проведения</p>
+
+            <h2 class="venue-name" data-anim="up" data-delay="2">
+                Ресторан Богишамол
+            </h2>
+
+            <div class="divider" data-anim="fade" data-delay="3">
+                <div class="gem"></div>
+            </div>
+
+            <p class="venue-addr" data-anim="up" data-delay="4">
+                г. Самарканд, ул. Курчатова, д. 56<br>
+                <span class="venue-landmark">Ресторан</span>
+            </p>
+
+            <a class="map-btn"
+               data-anim="up" data-delay="5"
+               href="https://maps.app.goo.gl/"
+               target="_blank" rel="noopener noreferrer">
+                Построить маршрут
+            </a>
+        </div>
+    </section>
+
+
+    <!-- ══════════════════════════════════
+         ЭКРАН 5 — ЗАВЕРШЕНИЕ
+    ══════════════════════════════════ -->
+    <section class="swiper-slide screen s5" id="s4">
+        <div class="screen-bg"></div>
+        <div class="screen-overlay"></div>
+
+        <div class="screen-content">
+            <p class="closing-ornament" data-anim="fade" data-delay="1">✦ &nbsp; ✦ &nbsp; ✦</p>
+
+            <p class="closing-text" data-anim="up" data-delay="2">
+                С радостью приглашаем Вас разделить с нами один из самых важных и счастливых дней в нашей жизни. Ваше присутствие и поддержка очень важны для нас. Будем искренне рады видеть Вас среди близких и дорогих гостей, чтобы вместе отпраздновать это торжество.
+            </p>
+
+            <div class="divider divider--light" data-anim="fade" data-delay="3">
+                <div class="gem"></div>
+            </div>
+
+            <p class="closing-names" data-anim="up" data-delay="4">Бахтиер &amp; Шахзода</p>
+
+            <p class="closing-foot" data-anim="up" data-delay="5">20 · 06 · 2026</p>
+        </div>
+    </section>
+
+    </div></div><!-- /.swiper-wrapper /.swiper -->
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="main.js"></script>
 </body>
 </html>
